@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="pink">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Puppy Points</title>
+<meta name="theme-color" content="#ff9ccf">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Puppy Points">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=12">
+</head>
+<body>
+<header class="top"><div class="in">
+<h1 id="ttlBtn" data-act="title" role="button" tabindex="0" aria-label="Edit title"><svg class="crown" width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><path d="M2 19L4 6l6 5.5L15 2l5 9.5L26 6l2 13z" style="fill:#fff;stroke:#ff4fa3" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 22h24" style="stroke:#ff4fa3" stroke-width="2.2" stroke-linecap="round"/><circle cx="15" cy="13" r="2.2" style="fill:#ff4fa3"/></svg><span id="ttl"></span></h1>
+<button class="bell" id="rfr" data-act="refresh-session" aria-label="Refresh" style="display:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
+<button class="bell" id="srch" data-act="search" aria-label="Find a page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+<button class="bell" id="lnk" data-act="links" aria-label="My links" style="display:none"></button>
+<button class="bell" id="bell" data-act="bell" aria-label="Notifications"></button>
+</div></header>
+<div class="lace" style="top:64px" aria-hidden="true"></div>
+<main id="view"></main>
+<nav class="nav" id="nav" aria-label="Main"></nav>
+<div id="ov"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous"></script>
+<script src="/app.js?v=56"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

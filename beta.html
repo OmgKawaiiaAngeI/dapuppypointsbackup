@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puppy Points beta testers</title>
+<link rel="stylesheet" href="/style.css?v=9">
+</head>
+<body>
+<main class="card" style="max-width:520px;margin:24px auto;padding:20px">
+  <h1>🎀 Puppy Points beta testers</h1>
+  <p class="muted">Thank you to everyone helping test new features. Testers get early access before everyone else.</p>
+  <h2>Testers</h2>
+  <div id="testers" class="list"><p class="muted">Loading…</p></div>
+  <h2>Coming soon</h2>
+  <div id="waitlist" class="list"><p class="muted">Loading…</p></div>
+  <p class="muted small" style="margin-top:18px"><a href="/">Back to Puppy Points</a></p>
+</main>
+<script>
+const SB = 'https://hzxfiomghyeqekssabcu.supabase.co';
+const KEY = 'sb_publishable_WwDmu6xkGKVO270ZzBzPcw_jmuy6WV0';
+const H = { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+async function loadTesters() {
+  const box = document.getElementById('testers');
+  try {
+    const r = await fetch(SB + '/rest/v1/rpc/beta_testers_public', { method: 'POST', headers: H, body: '{}' });
+    const rows = await r.json();
+    if (!r.ok) throw new Error('bad');
+    box.innerHTML = rows.length
+      ? rows.map(x => '<div class="item"><span class="sp"><b>@' + esc(x.username) + '</b><small class="muted" style="display:block">' + (x.features || []).map(esc).join(', ') + '</small></span></div>').join('')
+      : '<p class="muted">No testers yet.</p>';
+  } catch (e) {
+    box.innerHTML = '<p class="muted">Could not load the tester list right now. Please try again later.</p>';
+  }
+}
+
+async function loadWaitlist() {
+  const box = document.getElementById('waitlist');
+  try {
+    const r = await fetch(SB + '/rest/v1/beta_waitlist?select=username&order=added_at', { headers: H });
+    const rows = await r.json();
+    if (!r.ok) throw new Error('bad');
+    box.innerHTML = rows.length
+      ? rows.map(x => '<div class="item"><span class="sp">@' + esc(x.username) + '</span></div>').join('')
+      : '<p class="muted">Nobody waiting right now.</p>';
+  } catch (e) {
+    box.innerHTML = '<p class="muted">Could not load right now.</p>';
+  }
+}
+
+loadTesters();
+loadWaitlist();
+</script>
+</body>
+</html>
